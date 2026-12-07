@@ -1,4 +1,4 @@
-boto3==1.44.10
+boto3==1.44.14
 cloudflare==5.10.0
 dnspython==2.9.2
 requests==2.34.2
