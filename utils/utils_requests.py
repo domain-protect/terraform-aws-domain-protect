@@ -57,15 +57,13 @@ def get_bucket_name(domain_name, https=True, http=True, https_timeout=1, http_ti
             response = requests.get("https://" + domain_name, timeout=https_timeout)
             if "<BucketName>" in response.text:
                 bucket_info = re.search("<BucketName>(.*)</BucketName>", response.text)
-                bucket_name = bucket_info.group(1)
-
-                return bucket_name
+                if bucket_info:
+                    return bucket_info.group(1)
 
             if "BucketName:" in response.text:
                 bucket_info = re.search("BucketName: (.*)</li>", response.text)
-                bucket_name = bucket_info.group(1)
-
-                return bucket_name
+                if bucket_info:
+                    return bucket_info.group(1)
 
         except (
             requests.exceptions.SSLError,
@@ -80,15 +78,13 @@ def get_bucket_name(domain_name, https=True, http=True, https_timeout=1, http_ti
             response = requests.get("http://" + domain_name, timeout=http_timeout)
             if "<BucketName>" in response.text:
                 bucket_info = re.search("<BucketName>(.*)</BucketName>", response.text)
-                bucket_name = bucket_info.group(1)
-
-                return bucket_name
+                if bucket_info:
+                    return bucket_info.group(1)
 
             if "BucketName:" in response.text:
                 bucket_info = re.search("BucketName: (.*)</li>", response.text)
-                bucket_name = bucket_info.group(1)
-
-                return bucket_name
+                if bucket_info:
+                    return bucket_info.group(1)
 
         except (
             requests.exceptions.ConnectionError,
